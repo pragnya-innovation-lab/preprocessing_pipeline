@@ -1,0 +1,26 @@
+{
+  "pipeline": [
+    "read",
+    "sort",
+    "reorient",
+    "resample",
+    "remove_bed",
+    "lung_window",
+    "crop",
+    "normalize"
+  ],
+  "target_spacing_mm_xyz": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "lung_window_center_HU": -600,
+  "lung_window_width_HU": 1500,
+  "crop_padding_mm": 10,
+  "output_size_px": [
+    512,
+    512
+  ],
+  "bed_removal": "2D body-envelope heuristic; requires visual review",
+  "note": "No clinical validation or lung segmentation performed"
+}

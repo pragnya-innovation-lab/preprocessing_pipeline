@@ -1,0 +1,26 @@
+{
+    "project": "MLHealth360",
+    "generated_utc": "2026-11-16T18:14:00.162119+00:00",
+    "total_discovered_records": 750,
+    "unique_source_files": 750,
+    "imaging_files": 748,
+    "excluded_auxiliary_files": 2,
+    "full_preprocessing_modalities": [
+        "Brain CT",
+        "Chest CT",
+        "Chest X-ray"
+    ],
+    "routing_only_modalities": [
+        "Brain MRI"
+    ],
+    "brain_ct_pass": true,
+    "chest_ct_pass": true,
+    "chest_xray_pass": true,
+    "brain_mri_header_validated": true,
+    "branches_passed": 3,
+    "overall_preprocessing_status": "PASS",
+    "clinical_validation": false,
+    "diagnostic_model_trained": false,
+    "scorecard": "/kaggle/working/MLHealth360/reports/master_modality_qc_dashboard.csv",
+    "master_manifest": "/kaggle/working/MLHealth360/inventory/final_master_processing_manifest.csv"
+}

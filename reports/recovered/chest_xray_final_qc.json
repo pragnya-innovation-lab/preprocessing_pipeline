@@ -1,0 +1,16 @@
+{
+    "modality": "Chest X-ray",
+    "png_expected": 38,
+    "png_processed": 38,
+    "png_failed": 0,
+    "png_pixel_preservation": true,
+    "cr_expected": 1,
+    "cr_dicom_preserved": true,
+    "cr_raw_pixel_preservation": true,
+    "cr_preview_valid": true,
+    "cr_voi_used": true,
+    "cr_display_method": "DICOM_WINDOW",
+    "png_branch_status": "PASS",
+    "cr_branch_status": "PASS",
+    "overall_status": "PASS"
+}

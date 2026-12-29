@@ -1,0 +1,7 @@
+Branch_or_experiment,Input_records,Recorded_result,Evidence_location
+Brain CT JPEG experimental masking,67,67 processed_experimental; not anatomically validated,reports/brain_ct/
+Brain CT DICOM + mask pairing audit,88,84 matched dimension pairs; 4 CT-only; no label correctness assessment,reports/brain_ct/
+Chest CT DICOM single-series experiment,150,150 source slices; 300 derived output slices marked done; body-mask heuristic,reports/chest_ct/
+Chest X-ray PNG,38,38 processed; 0 failures; output 512x512 grayscale,reports/chest_xray/
+Chest X-ray CR DICOM,1,Recovered QC PASS; raw pixels preserved; VOI preview,reports/recovered/chest_xray_final_qc.json
+Brain MRI NIfTI,492,Routing/header validation only in recovered dashboard,reports/recovered/MLHEALTH360_FINAL_DASHBOARD.md

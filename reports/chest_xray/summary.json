@@ -1,0 +1,17 @@
+{
+  "modality": "Chest X-ray PNG",
+  "source_archive": "chest_x-ray-dicom-images.zip",
+  "files_discovered": 38,
+  "processed_successfully": 38,
+  "failed": 0,
+  "target_shape": [
+    512,
+    512
+  ],
+  "target_mode": "L",
+  "intensity_scaling": "per-image 1st\u201399th percentile clip and min-max map to uint8 [0,255]",
+  "geometric_handling": "aspect-ratio-preserving thumbnail resize with centered black padding; no crop",
+  "qc": "all saved outputs reopened; shape 512x512, grayscale mode L",
+  "clinical_interpretation": false,
+  "result": "PASS"
+}

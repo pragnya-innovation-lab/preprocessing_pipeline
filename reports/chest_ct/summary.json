@@ -1,0 +1,29 @@
+{
+  "input_ct_files": 150,
+  "series_found": 1,
+  "selected_series_files": 150,
+  "original_size_xyz": [
+    512,
+    512,
+    150
+  ],
+  "original_spacing_xyz_mm": [
+    0.5429688,
+    0.5429688,
+    2.0
+  ],
+  "resampled_volume_shape_zyx": [
+    300,
+    278,
+    278
+  ],
+  "cropped_volume_shape_zyx": [
+    300,
+    265,
+    278
+  ],
+  "processed_slices": 300,
+  "files_set_aside": 1,
+  "quality_control_required": true,
+  "warning": "Body-envelope removal is heuristic. Inspect the comparison figure for removed anatomy or retained bed before acceptance."
+}

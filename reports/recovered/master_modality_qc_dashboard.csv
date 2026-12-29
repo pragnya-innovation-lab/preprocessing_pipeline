@@ -1,0 +1,6 @@
+modality,source_count,processed_count,scope,qc_pass,manual_review_count,status,primary_artifact
+Brain CT,67,67,Full preprocessing and QC,True,3,PASS,/kaggle/working/MLHealth360/processed/brain_ct/brain_ct_processing_manifest.json
+Chest CT,150,150,"3D reconstruction, HU preservation, multi-window QC",True,0,PASS,/kaggle/working/MLHealth360/processed/chest_ct/chest_ct_original_3d.nii.gz
+Chest X-ray,39,39,PNG and CR DICOM preprocessing and QC,True,0,PASS,/kaggle/working/MLHealth360/qc/chest_xray/chest_xray_qc_summary.json
+Brain MRI,492,0,Routing and header validation only,True,0,ROUTING_AND_HEADER_VALIDATED,/kaggle/working/MLHealth360/reports/brain_mri_header_inventory.csv
+Auxiliary non-image data,2,0,Excluded from medical-image processing,True,0,EXCLUDED,Dispatch report

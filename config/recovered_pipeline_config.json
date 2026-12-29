@@ -1,0 +1,63 @@
+{
+    "project_name": "MLHealth360",
+    "project_version": "1.0",
+    "environment": "Kaggle Notebooks",
+    "execution_date_utc": "2026-11-16T18:01:30.235065+00:00",
+    "dataset_root": "/kaggle/input/datasets/raunakvarma31",
+    "workspace": "/kaggle/working/MLHealth360",
+    "total_discovered_records": 750,
+    "total_unique_files": 750,
+    "architecture": {
+        "ingestion": true,
+        "automated_routing": true,
+        "modality_specific_processing": true,
+        "automated_quality_control": true,
+        "manifest_generation": true,
+        "error_reporting": true,
+        "persistent_recovery": true
+    },
+    "modality_scope": {
+        "brain_ct": {
+            "enabled": true,
+            "processing": "Full preprocessing and QC",
+            "input_format": [
+                "JPEG"
+            ],
+            "expected_count": 67
+        },
+        "chest_ct": {
+            "enabled": true,
+            "processing": "Full preprocessing and QC",
+            "input_format": [
+                "DICOM"
+            ],
+            "expected_count": 150,
+            "dataset_description": "NLST-LSS chest CT; CTA status not established"
+        },
+        "chest_xray": {
+            "enabled": true,
+            "processing": "Full preprocessing and QC",
+            "input_format": [
+                "PNG",
+                "DICOM CR"
+            ],
+            "expected_count": 39
+        },
+        "brain_mri": {
+            "enabled": true,
+            "processing": "Routing and header validation only",
+            "input_format": [
+                "NIfTI"
+            ],
+            "expected_count": 492,
+            "additional_preprocessing": false
+        }
+    },
+    "data_integrity_policy": {
+        "original_inputs_modified": false,
+        "source_and_processed_files_separated": true,
+        "processing_manifests_required": true,
+        "qc_reports_required": true,
+        "manual_review_queue_enabled": true
+    }
+}
