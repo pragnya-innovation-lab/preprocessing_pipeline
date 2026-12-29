@@ -1,238 +1,231 @@
 
 
+<div align="center">
+
 # MLHealth360
-## Medical Imaging Preprocessing, Standardization & Quality Control Pipeline
 
-**A modular medical-imaging engineering project for multimodal data ingestion, preprocessing, routing, validation, and reproducible reporting.**
+### Medical Imaging Preprocessing & Quality-Control Pipeline
 
-| Project information | Details |
-|---|---|
-| Project | MLHealth360 |
-| Prepared by | Raunak Varma |
-| Repository | `pragya-innovation-lab/preprocessing_pipeline` |
-| Working branch | `Raunak_Varma` |
-| Primary environment | Kaggle Notebooks / Python |
-| Project category | Medical Imaging · Image Processing · Data Engineering |
-| Development stage | Research and engineering prototype |
+**A modular engineering workflow for multimodal medical-image ingestion, modality-aware preprocessing, technical validation, and reproducible reporting.**
+
+| Project | Repository | Working branch |
+|:--|:--|:--|
+| MLHealth360 | `pragya-innovation-lab/preprocessing_pipeline` | `Raunak_Varma` |
+
+</div>
 
 ---
 
-## 1. Overview
+## Project at a glance
 
-MLHealth360 is a modular medical-imaging preprocessing and quality-control project designed to organize heterogeneous medical-imaging datasets into structured, standardized, and traceable processing workflows.
+MLHealth360 is a medical-imaging data-engineering project focused on preparing heterogeneous imaging data for downstream research workflows. It brings together file inventory, modality-specific processing, DICOM handling, image standardization, volumetric reconstruction, technical quality checks, and structured reporting.
 
-The project addresses common challenges in medical-imaging data preparation, including inconsistent input formats, modality-specific processing requirements, image standardization, DICOM metadata handling, volumetric reconstruction, data integrity, and automated quality-control reporting.
+The repository contains reusable modality-specific Python code, research notebooks, recovered validation evidence, experiment reports, and execution examples.
 
-The system incorporates modality-specific workflows for:
+> **Scope statement:** MLHealth360 is a preprocessing and technical-QC project. It is not a diagnostic product, does not provide clinical interpretation, and has not undergone clinical validation.
 
-- Brain Computed Tomography (CT)
-- Chest Computed Tomography (CT)
-- Chest X-ray
-- Brain Magnetic Resonance Imaging (MRI)
+## Contents
 
-Its engineering approach combines image-processing operations, medical-image metadata handling, modality-aware processing, validation checks, and structured reporting.
-
-**Project scope:** This repository documents preprocessing, data routing, image standardization, and technical validation. It is not a clinically validated diagnostic system and does not claim automated disease diagnosis.
-
----
-
-## 2. Project Objectives
-
-The primary objectives are to:
-
-1. Organize heterogeneous medical-imaging datasets through structured ingestion and inventory generation.
-2. Support modality-specific preprocessing workflows.
-3. Standardize image dimensions and intensity representations where appropriate.
-4. Preserve relevant source-image information and medical-image metadata.
-5. Reconstruct volumetric CT data from geometrically ordered DICOM slices.
-6. Implement technical quality-control and data-integrity checks.
-7. Generate processing manifests, validation reports, and reproducibility records.
-8. Maintain separation between original inputs, processed outputs, and generated reports.
+- [Objectives](#objectives)
+- [Architecture](#architecture)
+- [Modality coverage](#modality-coverage)
+- [Recorded results](#recorded-results)
+- [Implementation details](#implementation-details)
+- [Repository layout](#repository-layout)
+- [Quick start](#quick-start)
+- [Validation and testing](#validation-and-testing)
+- [Datasets and data governance](#datasets-and-data-governance)
+- [Limitations and implementation status](#limitations-and-implementation-status)
+- [Research directions](#research-directions)
+- [Acknowledgements and references](#acknowledgements-and-references)
 
 ---
 
-## 3. System Architecture
+## Objectives
 
-The project follows a modular processing architecture in which imaging records are inventoried and directed toward modality-specific processing workflows.
+The project is designed to:
+
+1. **Inventory heterogeneous inputs** and retain structured records of discovered imaging files.
+2. **Route by modality** so that each imaging type receives an appropriate processing or validation workflow.
+3. **Standardize image representations** where required, while retaining relevant source information.
+4. **Handle medical-image formats** including DICOM and NIfTI.
+5. **Reconstruct volumetric CT data** using geometric slice ordering and preserve relevant spatial information.
+6. **Validate outputs technically** through image-readability, dimensional, pixel, metadata, and geometry checks.
+7. **Record processing evidence** through manifests, QC summaries, experiment reports, and reproducibility metadata.
+8. **Separate source data, generated outputs, and reports** to support traceability and safer data handling.
+
+## Architecture
+
+The intended workflow is modular: data are inventoried, relevant metadata are inspected, and records are directed to modality-specific branches. Each branch produces processing outputs and technical-QC evidence appropriate to its scope.
 
 ```mermaid
 flowchart TD
-    A[Medical Imaging Datasets] --> B[Data Ingestion]
-    B --> C[File Inventory and Metadata Inspection]
-    C --> D[Modality Identification and Routing]
+    A["Authorized imaging inputs"] --> B["Inventory and file inspection"]
+    B --> C["Metadata and modality identification"]
+    C --> D{"Modality route"}
 
-    D --> E[Brain CT Processing]
-    D --> F[Chest CT Processing]
-    D --> G[Chest X-ray Processing]
-    D --> H[Brain MRI Validation]
+    D --> E["Brain CT processing"]
+    D --> F["Chest CT DICOM workflow"]
+    D --> G["Chest X-ray workflow"]
+    D --> H["Brain MRI header validation"]
 
-    E --> I[Technical Quality Control]
+    E --> I["Technical quality checks"]
     F --> I
     G --> I
     H --> I
 
-    I --> J[Processing Manifests]
-    I --> K[Validation Reports]
-    I --> L[Structured Outputs and Audit Records]
+    I --> J["Processing manifests"]
+    I --> K["QC summaries and experiment reports"]
+    I --> L["Structured outputs and audit evidence"]
 ```
 
-### Architecture components
+The diagram describes the project workflow at a conceptual level. The repository includes modality-specific implementations and notebooks; it should not be interpreted as evidence that every branch is already exposed through one unified, production-ready orchestration API.
 
-| Component | Responsibility |
-|---|---|
-| Data ingestion | Discovers and inventories supported image files |
-| Metadata inspection | Reads relevant file and imaging metadata |
-| Modality routing | Directs records to appropriate processing workflows |
-| Image processors | Execute modality-specific image transformations |
-| Volume reconstruction | Reconstructs and processes volumetric CT data |
-| Quality control | Checks dimensions, image integrity, and processing outputs |
-| Reporting | Generates manifests, summaries, and validation reports |
+## Modality coverage
 
-The repository contains modality-specific implementations and research notebooks. The original production orchestration modules are not all present as independent Python package modules; therefore, the repository should not yet be described as a fully integrated production deployment.
+| Modality | Input format represented | Implemented or recorded scope |
+|---|---|---|
+| Brain CT | JPEG and CT/mask research data | Grayscale handling, experimental intensity-based masking, and technical mask/image checks |
+| Chest CT | DICOM | Series ordering, volume reconstruction, HU handling, windowing, resampling/cropping experiments, and geometry/QC checks |
+| Chest X-ray | PNG and CR DICOM | Grayscale conversion, percentile-based intensity scaling, aspect-ratio-preserving resize, padding, DICOM pixel preservation, and preview QC |
+| Brain MRI | NIfTI | Routing and header-level validation in the recovered run; voxel-level preprocessing was not performed |
 
----
+## Recorded results
 
-## 4. Supported Modalities and Recorded Results
+The recovered multimodal dashboard dated **16 November 2026** records **750 discovered records**: 748 in-scope imaging records and two auxiliary image files excluded from the medical-imaging workflow.
 
-The recovered master quality-control dashboard, generated on November 16, 2026, records 750 discovered records, including 748 imaging records and two excluded auxiliary files.
+### Recovered multimodal dashboard
 
-| Modality | Input records | Recorded processing scope | Recorded status |
+| Branch | Records | Recorded scope | Recorded status |
 |---|---:|---|---|
-| Brain CT | 67 | Full preprocessing and technical QC | PASS |
-| Chest CT | 150 | 3D reconstruction, HU preservation, multi-window QC | PASS |
+| Brain CT | 67 | Preprocessing and technical QC | PASS |
+| Chest CT | 150 | 3D reconstruction, HU handling, and multi-window QC | PASS |
 | Chest X-ray | 39 | 38 PNG images and one CR DICOM image | PASS |
 | Brain MRI | 492 | Routing and NIfTI header validation only | ROUTING_AND_HEADER_VALIDATED |
-| Auxiliary files | 2 | Excluded from medical-imaging processing | EXCLUDED |
-| **Total** | **750** | | |
+| Auxiliary files | 2 | Excluded | EXCLUDED |
+| **Total discovered** | **750** | **748 in-scope imaging records** | |
 
-The recorded dashboard confirms that the three CT/X-ray branches passed their documented preprocessing and QC scope. The Brain MRI branch was limited to routing and header validation.
+The status labels above are taken from the recovered dashboard. They describe the scope and outcome recorded for that run; they are not measures of diagnostic accuracy or clinical performance.
 
-### 4.1 Brain CT Processing
+### Additional experiments and audits
 
-The Brain CT workflow includes image validation, grayscale standardization, experimental intensity-based masking, and technical quality-control reporting.
+These results are documented separately from the recovered dashboard. They should not be merged into one claim of a single end-to-end production run.
 
-**Additional experimental masking results:**
+<details>
+<summary><strong>Brain CT — experimental intensity-based masking</strong></summary>
 
-- 67 input JPEG images.
-- 67 outputs marked as experimentally processed.
-- Input dimensions: 650 × 650.
-- Output dimensions: 650 × 650.
-- Mask coverage range: approximately 6.91%–36.31%.
-- Mean mask coverage: approximately 27.62%.
+- 67 input JPEG images were marked `processed_experimental`.
+- Input and output dimensions were 650 × 650.
+- Reported mask coverage ranged from approximately 6.91% to 36.31%, with a mean of approximately 27.62%.
+- The supplied method uses intensity thresholding, connected-component selection, morphological closing, and contour filling.
 
-The experimental approach uses intensity thresholding, connected-component analysis, morphological closing, and contour filling.
+**Validation qualification:** the accompanying before/after report explicitly states that these masks are **not anatomically validated**. This experiment must not be described as validated skull stripping or clinically reliable brain segmentation.
 
-**Important validation limitation:** The accompanying before-and-after report explicitly states that the experimental masks have not been anatomically validated. This implementation must not be represented as validated skull stripping or clinically reliable brain segmentation.
+A separate CT/mask alignment audit recorded 88 readable CT images: 84 had readable matching masks and four had no matching mask. Dimensions matched for the 84 available pairs. This is a pairing and dimensional-consistency check, not an assessment of segmentation-label correctness.
 
-A separate CT/mask alignment audit contains 88 readable CT records, 84 readable matching masks, and four CT records without matching masks. Dimensions matched across the 84 available pairs. This establishes dimensional consistency, not segmentation-label correctness.
+</details>
 
-### 4.2 Chest CT Processing
+<details>
+<summary><strong>Chest CT — single-series resampling and slice-export experiment</strong></summary>
 
-The Chest CT workflow handles DICOM series reconstruction and volumetric preprocessing.
+The separate experiment used 150 source DICOM slices and reported:
 
-The recovered production validation covers 150 DICOM slices, including:
-
-- Geometric slice ordering.
-- Three-dimensional volume reconstruction.
-- Hounsfield Unit (HU) conversion and preservation checks.
-- Multi-window image generation.
-- NIfTI round-trip validation.
-- Geometry and processing QC.
-
-**Additional single-series experiment:**
-
-| Parameter | Recorded result |
-|---|---|
-| Source DICOM slices | 150 |
-| Original slice dimensions | 512 × 512 |
-| Original spacing | 0.5429688 × 0.5429688 × 2.0 mm |
+| Parameter | Recorded value |
+|---|---:|
+| Original dimensions (XYZ) | 512 × 512 × 150 |
+| Original spacing (XYZ) | 0.5429688 × 0.5429688 × 2.0 mm |
 | Target spacing | 1.0 × 1.0 × 1.0 mm |
-| Resampled volume shape | 300 × 278 × 278 (ZYX) |
-| Cropped volume shape | 300 × 265 × 278 (ZYX) |
-| Generated output slices | 300 |
-| Output dimensions | 512 × 512 pixels |
-| Lung window centre | −600 HU |
-| Lung window width | 1500 HU |
+| Resampled array shape (ZYX) | 300 × 278 × 278 |
+| Cropped array shape (ZYX) | 300 × 265 × 278 |
+| Generated slice images | 300 |
+| Output dimensions | 512 × 512 |
+| Lung window | −600 HU centre, 1500 HU width |
 
-The experimental workflow additionally applies a threshold-based body-envelope heuristic, cropping, windowing, and normalization.
+The experiment includes a threshold-based body-envelope heuristic, cropping, lung-window clipping, normalization, and slice export.
 
-**Important validation limitation:** The body-envelope masking is heuristic and requires visual inspection. The separate 150-record input mapping audit does not establish a verified one-to-one correspondence between individual source DICOM files and output PNG slices.
+**Validation qualification:** the body-envelope operation is heuristic and requires visual review. A separate 150-row input audit marks the individual source-to-output mapping as unconfirmed. The 300-row output report documents generated slices; it does not establish a verified one-to-one mapping from each of the 150 source files to an output file.
 
-### 4.3 Chest X-ray Processing
+</details>
 
-The Chest X-ray PNG workflow implements:
+<details>
+<summary><strong>Chest X-ray — 38-image PNG reproducibility run</strong></summary>
 
-1. Grayscale conversion.
-2. Per-image first-to-99th percentile intensity clipping.
-3. Linear intensity normalization to 8-bit values.
-4. Aspect-ratio-preserving image resizing.
-5. Centered padding to a standardized 512 × 512 canvas.
-6. PNG output generation.
-7. CSV and JSON processing reports.
-8. Reopening and checking saved outputs.
+A separate run of the repository's portable PNG processor reported:
 
-**Additional reproducibility run:**
-
-| Metric | Result |
+| Check | Result |
 |---|---:|
 | Input PNG images | 38 |
 | Successfully processed | 38 |
 | Failed | 0 |
-| Output dimensions | 512 × 512 |
-| Output mode | Grayscale (L) |
-| Saved-output verification | PASS |
+| Output size | 512 × 512 |
+| Output mode | 8-bit grayscale (`L`) |
+| Saved-output reopen check | PASS |
 
-The recovered CR DICOM workflow is documented separately and includes raw-pixel preservation and DICOM VOI-window preview validation.
+Processing steps:
 
-### 4.4 Brain MRI Validation
+1. Convert the image to grayscale.
+2. Calculate the per-image 1st and 99th intensity percentiles.
+3. Clip and linearly scale intensity values to the 8-bit range.
+4. Resize while preserving aspect ratio.
+5. Centre the result on a 512 × 512 canvas with padding.
+6. Save the PNG and record per-image processing metadata.
+7. Reopen each saved output and verify its dimensions and grayscale mode.
 
-The recovered Brain MRI branch contains 492 NIfTI volumes.
+The recovered CR DICOM QC is documented separately and records raw-pixel preservation and a DICOM VOI-window display preview.
 
-The recorded workflow performs routing and header-level validation, including checks of:
+</details>
 
-- Image dimensions.
-- Voxel spacing.
-- Orientation.
-- Data type.
-- NIfTI header readability.
+<details>
+<summary><strong>Brain MRI — header-validation scope</strong></summary>
 
-The documented common header properties are:
+The recovered dashboard records 492 NIfTI files with header-level validation only. The common recorded header properties were:
 
 | Property | Recorded value |
 |---|---|
-| Volume dimensions | 182 × 218 × 182 |
+| Shape | 182 × 218 × 182 |
 | Voxel spacing | 1 × 1 × 1 mm |
 | Orientation | RAS |
-| Data type | float32 |
-| Header validation | 492/492 PASS |
+| Data type | `float32` |
+| Header checks | 492/492 PASS |
 
-Voxel-level MRI preprocessing was not performed in the recovered final run.
+Voxel-level MRI preprocessing was **not** performed in the recovered run.
 
----
+</details>
 
-## 5. Technology Stack
+## Implementation details
 
-| Category | Technologies |
-|---|---|
-| Programming language | Python |
-| Image processing | Pillow, OpenCV, NumPy |
-| Medical imaging | pydicom, SimpleITK / GDCM, nibabel |
-| Numerical processing | SciPy |
-| Data management | pandas |
-| Visualization | Matplotlib |
-| Development environment | Kaggle Notebooks, Jupyter / Google Colab |
-| Testing | pytest |
-| Version control | Git and GitHub |
+### Chest X-ray PNG processor
 
-The dependency file provides minimum package-version requirements. Exact package versions from the original execution environment were not fully captured, so a fully pinned environment is still a reproducibility improvement to complete.
+The portable processor is located at:
 
----
+`src/mlhealth360/processors/chest_xray_png.py`
 
-## 6. Repository Structure
+It provides a command-line interface for processing a directory of PNG, JPG/JPEG, BMP, TIF, or TIFF images. For each input, it records original and output dimensions, resized-content dimensions, percentile bounds, status, and any processing error.
+
+### Brain CT experimental processor
+
+`src/mlhealth360/processors/brain_ct_experimental_masking.py`
+
+This file preserves the supplied intensity-threshold and connected-component masking experiment. It uses environment-specific input/output paths that must be configured before execution. Treat its masks as experimental outputs requiring anatomical review.
+
+### Chest CT single-series experiment
+
+`src/mlhealth360/processors/chest_ct_single_series_experiment.py`
+
+This file preserves the supplied DICOM series workflow, including GDCM ordering, LPS reorientation, isotropic resampling, heuristic body-envelope masking, cropping, lung-window normalization, and 512 × 512 slice export. Its paths are Colab-oriented and must be configured for the target runtime.
+
+### Research notebooks
+
+- `notebooks/MLHealth360_Upgraded_Unified_Preprocessing.ipynb` — upgraded DICOM-first research workflow.
+- `notebooks/Chest_Xray_Automated_Preprocessing_Colab.ipynb` — upload-driven Chest X-ray PNG preprocessing workflow.
+- `notebooks/source_exports/` — source-script exports supplied with the project.
+
+The upgraded DICOM-first notebook is an additional research workflow. It is not proof that every one of its branches produced the earlier recovered dashboard.
+
+## Repository layout
 
 ```text
 preprocessing_pipeline/
-│
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
@@ -248,13 +241,13 @@ preprocessing_pipeline/
 │       └── dataset_manifest.csv
 │
 ├── docs/
-│   ├── technical documentation
-│   ├── project scope and evidence
-│   ├── dataset notices
-│   └── recovery documentation
+│   ├── supplied_preprocessing_pipeline_guide.docx
+│   ├── week1_dataset_and_preprocessing_plan.docx
+│   ├── PROJECT_SCOPE_AND_EVIDENCE.md
+│   └── DATASET_AND_VISUAL_EVIDENCE_NOTICE.md
 │
 ├── examples/
-│   └── Chest X-ray execution example
+│   └── run_chest_xray_png.md
 │
 ├── notebooks/
 │   ├── MLHealth360_Upgraded_Unified_Preprocessing.ipynb
@@ -271,89 +264,106 @@ preprocessing_pipeline/
 ├── src/
 │   └── mlhealth360/
 │       ├── processors/
-│       │   ├── brain_ct_experimental_masking.py
-│       │   ├── chest_ct_single_series_experiment.py
-│       │   └── chest_xray_png.py
-│       │
 │       └── prototypes/
 │
 └── tests/
     └── test_chest_xray_png.py
 ```
 
-The raw dataset archives are delivered separately and are not committed to this GitHub repository.
+The raw dataset archives are distributed separately and are not required to browse the source repository. The `data/raw/` directory in GitHub contains the dataset catalogue and manifest, not the full imaging archives.
 
----
+## Quick start
 
-## 7. Installation and Execution
+### 1. Environment
 
-### Requirements
+Python **3.10 or later** is recommended. Create and activate a virtual environment before installing dependencies.
 
-- Python 3.10 or later.
-- pip.
-- Access to the relevant authorized input datasets.
-- Sufficient storage and memory for volumetric medical-image processing.
+**Windows PowerShell**
 
-### Install dependencies
-
-```bash
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### Execute the Chest X-ray PNG processor
+**Linux / macOS**
 
-From the repository root:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The requirements file specifies minimum versions. Exact package versions from the historical execution environment were not fully captured; therefore, this setup is not yet a fully pinned reproduction environment.
+
+### 2. Prepare input data
+
+Obtain the appropriate dataset through an authorized source and place the Chest X-ray PNG inputs in a local directory such as:
+
+`data/chest_xray_png/`
+
+Do not commit raw medical images or patient-related metadata to a public repository.
+
+### 3. Run the Chest X-ray PNG processor
+
+**Windows PowerShell**
+
+```powershell
+$env:PYTHONPATH = "src"
+
+python -m mlhealth360.processors.chest_xray_png `
+  --input .\data\chest_xray_png `
+  --output .\outputs\chest_xray_png `
+  --report .\outputs\chest_xray_png\per_image_results.csv `
+  --summary .\outputs\chest_xray_png\summary.json `
+  --package .\outputs\chest_xray_png_results.zip
+```
+
+**Linux / macOS**
 
 ```bash
 PYTHONPATH=src python -m mlhealth360.processors.chest_xray_png \
   --input ./data/chest_xray_png \
   --output ./outputs/chest_xray_png \
-  --report ./reports/chest_xray/per_image_results.csv \
-  --summary ./reports/chest_xray/summary.json \
+  --report ./outputs/chest_xray_png/per_image_results.csv \
+  --summary ./outputs/chest_xray_png/summary.json \
   --package ./outputs/chest_xray_png_results.zip
 ```
 
-The processor supports PNG, JPG, JPEG, BMP, TIF, and TIFF inputs.
+The command writes processed PNGs, a per-image CSV report, a JSON summary, and a ZIP of the generated outputs. The output path is deliberately kept under `outputs/` so that running the example does not overwrite the historical evidence reports committed under `reports/`.
 
-The Brain CT and Chest CT experiment scripts preserve their original Colab-oriented processing paths. Their input and output path variables must be configured for the target environment before execution.
+### 4. Run the included tests
 
-The unified DICOM notebook is provided as an additional research workflow and should be validated independently before production use.
+From the repository root:
 
----
+```bash
+python -m pytest -q tests/
+```
 
-## 8. Quality Assurance and Reproducibility
+The current automated tests cover the Chest X-ray PNG processor's 512 × 512 grayscale output and its handling of constant-intensity images. They do not constitute comprehensive validation of all modalities.
 
-The project uses technical validation and reporting practices to improve traceability and processing reliability.
+## Validation and testing
 
-Recorded validation activities include:
+The recovered project evidence includes the following technical checks where applicable:
 
-- Image readability and dimensional checks.
+- Input readability and output reopen checks.
+- Image dimensions and grayscale-mode checks.
 - DICOM metadata and pixel-data inspection.
 - Geometric DICOM slice ordering.
 - Hounsfield Unit conversion comparisons.
-- Volume geometry validation.
+- Reconstructed-volume geometry checks.
 - NIfTI round-trip checks.
-- Image output reopening and format validation.
-- Processing manifests and QC summaries.
-- Experimental mask-to-image dimension checks.
+- CT/mask dimensional-consistency checks.
+- Per-image and per-slice processing reports.
+- Aggregate modality QC dashboards.
 
-The Chest X-ray processor currently has two automated unit tests. These cover standardized output dimensions, grayscale conversion, and handling of constant-intensity images.
+A passing technical check establishes only the property tested. For example, a matching image/mask shape does not prove that the mask is anatomically correct; a successful file conversion does not establish diagnostic suitability.
 
-The test suite is not a substitute for comprehensive modality-level validation.
+## Datasets and data governance
 
----
-
-## 9. Datasets and Data Governance
-
-The project uses several medical-imaging dataset collections. Their archives are maintained separately from the public GitHub source repository.
-
-The dataset catalogue is available at:
-
-`data/raw/DATASET_CATALOG.md`
-
-The dataset manifest records archive names, file counts, sizes, integrity results, and SHA-256 checksums.
-
-Dataset collections represented in the supplied project materials include:
+The project materials refer to several medical-imaging collections, including:
 
 - Brain CT JPEG images.
 - NLST Chest CT DICOM series.
@@ -364,74 +374,80 @@ Dataset collections represented in the supplied project materials include:
 - Brain Normal/Stroke image collection.
 - Chest X-ray PNG images.
 
-### Data-sharing policy
+Dataset filenames, archive sizes, file counts, checksums, and available licence notes are recorded in:
 
-The presence of a dataset in the development workspace does not automatically establish permission for public redistribution.
+- `data/raw/DATASET_CATALOG.md`
+- `data/raw/dataset_manifest.csv`
 
-The supplied NLST and Stony Brook citation files identify CC BY 4.0 terms. Other uploaded datasets do not all include explicit redistribution licences in the supplied materials.
+**The raw archives are distributed separately from this repository.** The presence of a dataset in a development workspace does not itself grant permission to redistribute it.
 
-Accordingly:
+The supplied NLST and Stony Brook citation files state CC BY 4.0 terms and include attribution details. Several other uploaded dataset archives did not contain an explicit redistribution licence in the supplied materials. The MISTIE/CLEAR collection includes clinical-trial-derived imaging and demographics/diagnosis metadata; the JUH README describes IRB approval and consent but does not itself establish a public redistribution licence.
 
-- Keep raw imaging archives outside the public GitHub repository unless redistribution is authorized.
-- Do not publish identifiable or confidential patient information.
-- Review dataset-specific terms and attribution requirements.
-- Verify that before-and-after medical-image figures can legally be redistributed.
-- Keep access-controlled datasets in approved storage.
+Before sharing any dataset or visual evidence publicly:
+
+- Verify the original source terms and permitted use.
+- Preserve required citations and attribution.
+- Confirm that redistribution of example scan images is permitted.
+- Remove patient-identifiable or confidential information.
+- Keep restricted material in approved, access-controlled storage.
+
+See `PUBLIC_GITHUB_WARNING.md` and `docs/DATASET_AND_VISUAL_EVIDENCE_NOTICE.md` before publishing.
+
+## Limitations and implementation status
+
+The repository is a research and engineering codebase, not a clinically validated product. The following distinctions are important:
+
+| Area | Current status |
+|---|---|
+| Chest X-ray PNG processor | Portable Python module with CLI and two unit tests |
+| Brain CT masking | Experimental intensity-based implementation; not anatomically validated |
+| Chest CT processing | Single-series experimental script; heuristic masking requires review |
+| Unified DICOM workflow | Research notebook; validate independently before production use |
+| Brain MRI | Header-level validation in recovered run; no voxel preprocessing |
+| Full orchestration package | Original standalone production contracts/orchestrator modules are not all present |
+| Clinical validation | Not performed |
+| Diagnostic model training | Not performed |
+| Pinned, reproducible environment | Not yet established |
+
+No diagnostic model was trained in the recorded project phase. No diagnostic inference, clinical validation, or claim of clinical safety is made.
+
+## Research directions
+
+Potential next engineering milestones include:
+
+1. Complete and test a package-level orchestration layer with explicit processor contracts.
+2. Add automated tests for Brain CT, Chest CT, DICOM handling, routing, and manifest integrity.
+3. Evaluate Brain CT masks using appropriate reference annotations and anatomical metrics before making segmentation claims.
+4. Strengthen Chest CT source-to-output traceability and independently review the body-envelope heuristic.
+5. Recover and pin exact dependency versions from the validated runtime.
+6. Add configuration-driven paths, logging, deterministic run identifiers, and versioned processing manifests.
+7. Validate the upgraded DICOM workflow on authorized, independently reviewed datasets.
+
+These are proposed development milestones, not functionality claimed as complete.
+
+## Acknowledgements and references
+
+Dataset-specific citations and licence notes should be retained with the corresponding source archives. The supplied materials include the following references:
+
+- **NLST Chest CT:** National Lung Screening Trial Research Team. (2013). *Data from the National Lung Screening Trial (NLST)* [Data set]. The Cancer Imaging Archive. [https://doi.org/10.7937/TCIA.HMQ8-J677](https://doi.org/10.7937/TCIA.HMQ8-J677). The included `CITATION.txt` states CC BY 4.0.
+- **Stony Brook COVID-19 Chest X-ray:** Saltz, J., et al. (2021). *Stony Brook University COVID-19 Positive Cases* [Data set]. The Cancer Imaging Archive. [https://doi.org/10.7937/TCIA.BBAG-2923](https://doi.org/10.7937/TCIA.BBAG-2923). The included `CITATION.txt` states CC BY 4.0.
+- **JUH Unpaired Brain MR-CT:** Al-Kadi, O. S., et al. (2022). *Unpaired MR-CT brain dataset for unsupervised image translation*. Data in Brief, 42, 108109. [https://doi.org/10.1016/j.dib.2022.108109](https://doi.org/10.1016/j.dib.2022.108109).
+- **MISTIE/CLEAR Head CT:** the supplied dataset README cites Muschelli, J., et al. (2015). *Validated automatic brain extraction of head CT images*. NeuroImage, 114, 379–385. [https://doi.org/10.1016/j.neuroimage.2015.03.074](https://doi.org/10.1016/j.neuroimage.2015.03.074).
+
+## Project notebook
+
+The current Kaggle notebook reference supplied for this project is:
+
+[Open MLHealth360 on Kaggle](https://www.kaggle.com/code/raunakvarma31/preprocessin-pipeline-mlhealth360/edit)
+
+Kaggle authentication and access to the underlying datasets may be required.
 
 ---
 
-## 10. Current Project Limitations
+<div align="center">
 
-The following limitations are explicitly recognized:
+**MLHealth360**
 
-1. No diagnostic machine-learning model was trained in the recorded project phase.
-2. No diagnostic inference or clinical validation was performed.
-3. Brain MRI processing in the recovered final dashboard was restricted to routing and header validation.
-4. The Brain CT experimental intensity-based masks are not anatomically validated.
-5. The Chest CT body-envelope masking approach requires further visual and anatomical validation.
-6. The separate Chest CT source-to-output mapping audit remains unconfirmed.
-7. The repository does not yet contain all original standalone production orchestration modules.
-8. Exact dependency versions and a fully reproducible pinned runtime environment remain to be established.
+*Reliable preprocessing begins with traceable data, modality-aware workflows, and evidence-led validation.*
 
-These limitations distinguish completed engineering validation from experimental processing and future development.
-
----
-
-## 11. Research and Development Direction
-
-Potential engineering extensions include:
-
-- Completing an integrated package-level orchestration layer.
-- Expanding automated tests across all modality-specific processors.
-- Improving anatomical mask generation and independent validation.
-- Strengthening DICOM-to-output slice traceability.
-- Establishing pinned dependency environments.
-- Introducing standardized experiment configuration and versioned processing manifests.
-- Evaluating performance and robustness on independently authorized datasets.
-
-These are future development directions, not claims of already completed functionality.
-
----
-
-## 12. Notebook and Project Reference
-
-**Primary Kaggle notebook:**
-
-https://www.kaggle.com/code/raunakvarma31/preprocessin-pipeline-mlhealth360/edit
-
-The notebook may require Kaggle authentication and access to the original datasets.
-
----
-
-## 13. Disclaimer
-
-MLHealth360 is a medical-imaging preprocessing, routing, and technical quality-control engineering project.
-
-It is intended for research and development purposes. Its outputs are not medical diagnoses, clinical recommendations, or substitutes for review by qualified healthcare professionals.
-
-No claim of diagnostic accuracy, clinical effectiveness, or clinical safety is made.
-
----
-
-**MLHealth360 — Medical Imaging Preprocessing Pipeline**  
-*Structured data. Modality-aware processing. Reproducible technical validation.*
+</div>
